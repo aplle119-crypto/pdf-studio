@@ -197,6 +197,95 @@ button,input,select,textarea{font:inherit}.sr-only{position:absolute!important;w
   .sidebar{padding:12px 12px 8px}.brand-copy small,.version-pill{display:none}.tool-search{right:12px;top:13px;width:145px;height:36px}.tool-search kbd{display:none}.content{padding:0 15px 30px}.topbar{height:54px}.breadcrumb>span,.breadcrumb i,.local-badge{display:none}.topbar-actions{margin-left:auto}.content-inner{padding-top:27px}.panel-header{grid-template-columns:1fr;margin-bottom:19px}.panel-step{display:none}.panel h1{font-size:29px}.panel-summary{font-size:12px}.dropzone{min-height:180px;padding:28px 17px 38px}.dropzone>div{font-size:13px}.actions{align-items:stretch;padding:8px}.actions button{flex:1}.actions [id$="Status"],.actions #status,.actions #printNowStatus{flex-basis:100%;margin:3px 0 0;text-align:center}.thumbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.app-footer{flex-direction:column;gap:5px}.footer-divider{display:none}
 }
 
+/* 병합과 편집 */
+.content{overflow:clip}
+#panel-edit [hidden], #panel-merge [hidden]{display:none}
+#dropzone::after,#dropzoneEdit::after{display:none}
+#dropzone p,#dropzoneEdit p{margin-bottom:0;line-height:1.6}
+#dropzone.compact{min-height:76px;padding:16px;flex-direction:row;gap:12px}
+#dropzone.compact::before{width:36px;height:36px;border-radius:11px;margin:0}
+#dropzone.compact p{display:none}
+#list:empty{margin-top:0}
+#list .row{gap:6px}
+#list button{color:var(--text2);background:var(--surface-soft);flex-shrink:0}
+#list button:hover:enabled{background:var(--accent-bg);color:var(--accent)}
+#list .grip{min-width:32px;color:var(--text2);font:12px var(--mono)}
+#mergeNameRow{display:flex;gap:10px;align-items:center;margin-top:20px;color:var(--text2);font-size:13px;white-space:nowrap}
+#mergeName{flex:1;min-width:0}
+#mergeActions{margin-top:14px}
+.save-hint,.edit-help{font-size:12.5px;line-height:1.6;color:var(--text2);margin:11px 2px}
+.range-options{margin-top:25px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 4px}
+.range-options summary{padding:17px 0;cursor:pointer;font-size:13px;font-weight:650}
+.range-options summary::marker{color:var(--accent)}
+.range-options[open]{padding-bottom:16px}
+.actions [id$="Status"],.actions #status{font-family:inherit;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+button:disabled{cursor:not-allowed}
+button[id^="resave-"]:not([hidden]){background:var(--accent-bg);color:var(--accent-strong);border-color:var(--accent)}
+.touch-tip{display:none}
+@media(pointer:coarse),(max-width:700px){
+  .touch-tip{display:inline}
+  .mouse-tip{display:none}
+  #editThumbs .page-handle{height:44px}
+}
+.edit-heading,.edit-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.edit-heading{margin:4px 0 12px}
+.edit-heading strong{margin-right:auto;font-size:15px;padding:7px 0}
+#editAddBtn{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-strong)}
+.edit-toolbar{position:sticky;top:8px;z-index:4;padding:8px;background:var(--surface);box-shadow:var(--shadow-sm);border:1px solid var(--line);border-radius:14px}
+.edit-toolbar button{border:1px solid transparent;border-radius:8px;background:var(--surface-soft);color:var(--text);cursor:pointer;padding:8px 12px;font-size:12.5px;font-weight:600;min-height:37px}
+.edit-toolbar button:disabled{cursor:not-allowed}
+.edit-toolbar button:enabled:hover{color:var(--accent-strong);border-color:var(--accent)}
+.tool-divider{height:22px;width:1px;background:var(--line);margin:0 4px}
+#editDeleteBtn{color:color-mix(in srgb,var(--danger) 76%,var(--text));background:color-mix(in srgb,var(--danger) 10%,var(--surface));margin-left:auto}
+#editThumbs{grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:16px;margin:16px 0;user-select:none;-webkit-user-select:none}
+#editThumbs:empty{margin:0}
+#editThumbs .edit-cell{min-width:0;padding:0;scroll-margin-block:95px;border:0;background:transparent}
+.page-choice{display:block;width:100%;padding:0 9px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--text);cursor:grab;touch-action:pan-y;text-align:left}
+.page-choice:hover{border-color:var(--accent);box-shadow:var(--shadow-md)}
+.page-choice[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);background:var(--accent-bg)}
+.page-handle,.page-origin{display:flex;align-items:center;gap:7px}
+.page-handle{height:39px;padding-right:57px;touch-action:none;font:600 13px var(--mono)}
+.page-grip{width:24px;min-width:12px;height:11px;margin:auto;background:radial-gradient(circle,var(--text3) 1px,transparent 1.5px) 0 0/6px 5px}
+.page-check{display:grid;place-items:center;width:16px;height:16px;border-radius:5px;border:1px solid var(--line-strong);background:var(--surface)}
+[aria-pressed=true] .page-check{border-color:var(--accent);background:var(--accent);color:white}
+[aria-pressed=true] .page-check::after{content:"✓";font:bold 12px sans-serif}
+.page-open{position:absolute;top:5px;right:35px;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;border:0;cursor:pointer;color:var(--text2);background:transparent}
+.page-open:hover{color:var(--accent-strong);background:var(--accent-bg)}
+body:has(#editPreview[open]){overflow:hidden}
+#editPreview{width:min(94vw,950px);height:92dvh;max-height:95dvh;margin:auto;padding:12px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-md);background:var(--surface);color:var(--text)}
+#editPreview[open]{display:flex;flex-direction:column;gap:10px}
+#editPreview::backdrop{background:rgba(8,12,22,.7)}
+#editPreview header,#editPreview footer{display:flex;gap:8px;align-items:center;justify-content:center}
+#editPreviewTitle{font-size:14px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#editPreviewBody{flex:1;min-height:0;display:grid;place-items:center;background:var(--bg);overflow:auto;border-radius:8px}
+#editPreviewBody canvas{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain}
+#editPreview footer button{padding:8px 11px}
+#editThumbs .del-btn{top:5px;right:5px;width:30px;height:30px;font-size:20px;background:transparent;color:var(--text2)}
+#editThumbs .del-btn:hover{background:var(--danger);color:white}
+#editThumbs img{aspect-ratio:1 / 1.32;object-fit:contain;pointer-events:none;border:1px solid var(--line);border-radius:5px;background:var(--surface-soft)}
+.page-origin{height:35px;font-size:11.5px;color:var(--text2);white-space:nowrap}
+.page-origin span{overflow:hidden;text-overflow:ellipsis;font-weight:600;flex:1;color:var(--text)}
+#editThumbs .moving>*{opacity:.38}
+.drop-before::before,.drop-after::after{content:"";position:absolute;top:0;bottom:0;width:4px;background:var(--accent);border-radius:5px;box-shadow:0 0 0 2px var(--surface)}
+.drop-before::before{left:-10px}.drop-after::after{right:-10px}
+.drag-label{position:fixed;z-index:20;pointer-events:none;top:0;left:0;padding:9px 14px;border-radius:12px;font-size:13px;font-weight:650;color:white;background:#5148ea;box-shadow:var(--shadow-md)}
+#editActions{position:sticky;bottom:8px;z-index:3;box-shadow:var(--shadow-sm)}
+@media(max-width:700px){
+  .edit-heading strong{flex-basis:100%}
+  .tool-divider{display:none}
+  .edit-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;top:4px}
+  .edit-toolbar button{padding:7px 2px;font-size:12px}
+  #editDeleteBtn{margin:0}
+  #editThumbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .drop-before::before{left:-8px}.drop-after::after{right:-8px}
+  #list .row{padding:6px;gap:4px}
+  #mergeActions button,#editActions button{white-space:nowrap}
+  #editActions{bottom:4px}
+  #mergeActions button{flex:1 0 calc(50% - 5px)}
+  #mergeActions #resave-merge{flex-basis:100%}
+  .panel-summary,.edit-help,.save-hint{word-break:keep-all}
+  .actions [id$="Status"]:empty,.actions #status:empty{display:none}
+}
 </style>
 </head>
 <body>
@@ -222,25 +311,25 @@ button,input,select,textarea{font:inherit}.sr-only{position:absolute!important;w
     </label>
     <div class="nav-label">도구</div>
     <div class="tabs" role="tablist" aria-label="PDF 도구">
-      <button type="button" class="tab active" data-tab="print"><span class="ix">01</span>인쇄</button>
+      <button type="button" class="tab active" data-tab="merge"><span class="ix">01</span>병합</button>
       <button type="button" class="tab" data-tab="viewer"><span class="ix">02</span>뷰어</button>
-      <button type="button" class="tab" data-tab="merge"><span class="ix">03</span>병합</button>
-      <button type="button" class="tab" data-tab="split"><span class="ix">04</span>분리</button>
-      <button type="button" class="tab" data-tab="pdf2img"><span class="ix">05</span>PDF→이미지</button>
-      <button type="button" class="tab" data-tab="img2pdf"><span class="ix">06</span>이미지→PDF</button>
-      <button type="button" class="tab" data-tab="edit"><span class="ix">07</span>편집</button>
-      <button type="button" class="tab" data-tab="rotate"><span class="ix">08</span>회전</button>
-      <button type="button" class="tab" data-tab="extract"><span class="ix">09</span>텍스트 추출</button>
-      <button type="button" class="tab" data-tab="pagenum"><span class="ix">10</span>페이지 번호</button>
-      <button type="button" class="tab" data-tab="compress"><span class="ix">11</span>압축</button>
-      <button type="button" class="tab" data-tab="extractpages"><span class="ix">12</span>페이지 추출</button>
+      <button type="button" class="tab" data-tab="split"><span class="ix">03</span>분리</button>
+      <button type="button" class="tab" data-tab="pdf2img"><span class="ix">04</span>PDF→이미지</button>
+      <button type="button" class="tab" data-tab="img2pdf"><span class="ix">05</span>이미지→PDF</button>
+      <button type="button" class="tab" data-tab="edit"><span class="ix">06</span>편집</button>
+      <button type="button" class="tab" data-tab="rotate"><span class="ix">07</span>회전</button>
+      <button type="button" class="tab" data-tab="extract"><span class="ix">08</span>텍스트 추출</button>
+      <button type="button" class="tab" data-tab="pagenum"><span class="ix">09</span>페이지 번호</button>
+      <button type="button" class="tab" data-tab="compress"><span class="ix">10</span>압축</button>
+      <button type="button" class="tab" data-tab="extractpages"><span class="ix">11</span>페이지 추출</button>
+      <button type="button" class="tab" data-tab="print"><span class="ix">12</span>인쇄</button>
     </div>
     <p class="sidebar-foot">모든 처리는 이 브라우저 안에서만 이루어지며 파일은 외부로 전송되지 않습니다.</p>
   </nav>
 
   <main class="content">
     <header class="topbar">
-      <div class="breadcrumb"><span>PDF Studio</span><i aria-hidden="true"></i><strong id="currentToolLabel">인쇄</strong></div>
+      <div class="breadcrumb"><span>PDF Studio</span><i aria-hidden="true"></i><strong id="currentToolLabel">PDF 병합</strong></div>
       <div class="topbar-actions">
         <span class="local-badge"><span class="shield-icon" aria-hidden="true"></span>100% 로컬 처리</span>
         <button type="button" class="icon-button" id="themeToggle" aria-label="화면 테마 변경" title="화면 테마 변경"><span class="theme-icon" aria-hidden="true"></span></button>
@@ -248,7 +337,7 @@ button,input,select,textarea{font:inherit}.sr-only{position:absolute!important;w
     </header>
     <div class="content-inner">
 
-  <div class="panel active" id="panel-print">
+  <div class="panel" id="panel-print">
     <div id="dropzonePrint" class="dropzone">
       <div>인쇄할 PDF를 드래그 또는 클릭하여 선택 (여러 개 가능)</div>
       <p>목록에서 각 파일을 바로 인쇄하거나 삭제할 수 있습니다</p>
@@ -284,17 +373,31 @@ button,input,select,textarea{font:inherit}.sr-only{position:absolute!important;w
     <p class="note">파일을 다운로드/저장하지 않고 화면에서 바로 PDF 내용을 확인할 수 있습니다 (간단 뷰어).</p>
   </div>
 
-  <div class="panel" id="panel-merge">
+  <div class="panel active" id="panel-merge">
     <div id="dropzone" class="dropzone">
-      <div>드래그하여 PDF 파일 추가, 또는 클릭하여 선택</div>
-      <p>여러 파일을 한 번에 선택할 수 있습니다</p>
+      <div>병합할 PDF를 여기에 놓거나 클릭하세요</div>
+      <p>파일을 여러 개 선택한 뒤 드래그로 순서를 바꿀 수 있습니다.</p>
       <input type="file" id="fileInput" accept="application/pdf" multiple />
     </div>
 
     <div id="list"></div>
 
-    <div style="margin-top:1.5rem; padding-top:1.25rem; border-top:0.5px solid var(--line);">
-      <div class="field-label" style="margin-top:0;">특정 구간만 추가하기</div>
+    <label id="mergeNameRow" hidden>
+      저장할 이름
+      <input type="text" id="mergeName" autocomplete="off" maxlength="160" placeholder="병합 파일 이름">
+      <span>.pdf</span>
+    </label>
+    <div class="actions" id="mergeActions">
+      <button class="main" id="mergeBtn" disabled>병합 후 저장</button>
+      <button class="secondary" id="editMergeBtn" disabled>페이지 편집</button>
+      <button class="secondary" id="printMergeBtn" disabled>인쇄</button>
+      <button class="secondary" id="clearBtn" disabled>전체 삭제</button>
+      <span id="status"></span>
+    </div>
+    <p id="mergeSaveHint" class="save-hint"></p>
+
+    <details class="range-options">
+      <summary>특정 페이지만 병합 목록에 추가하기</summary>
       <div id="dropzoneMergeRange" class="dropzone" style="padding:1.5rem 1rem;">
         <div>구간을 뽑아올 PDF 한 개를 드래그 또는 클릭하여 선택</div>
         <input type="file" id="mergeRangeFileInput" accept="application/pdf" />
@@ -302,25 +405,13 @@ button,input,select,textarea{font:inherit}.sr-only{position:absolute!important;w
       <div id="mergeRangeInfo" style="font-size:13px; color:var(--text2); margin-top:8px;"></div>
       <div class="thumbs" id="mergeRangeThumbs"></div>
       <p class="note" id="mergeRangeHint" style="display:none;">
-        썸네일을 위의 병합 목록으로 드래그하면 그 페이지 한 장만 목록에 추가됩니다. 여러 장을 한 번에 넣으려면 아래 구간을 입력하세요.
+        미리보기를 클릭하거나 위의 목록으로 끌면 한 장씩 추가됩니다. 여러 장을 한 번에 넣으려면 아래에 구간을 입력하세요.
       </p>
       <div class="actions" id="mergeRangeActions" style="display:none;">
         <input type="text" id="mergeRangeInput" placeholder="예: 1,3,5-7" style="max-width:220px;" />
         <button class="secondary" id="mergeRangeAddBtn">구간을 목록에 추가</button>
       </div>
-    </div>
-
-    <div class="actions" id="mergeActions">
-      <button class="main" id="mergeBtn" disabled>병합하기</button>
-      <button class="secondary" id="printMergeBtn" disabled>인쇄</button>
-      <button class="secondary" id="clearBtn">전체 삭제</button>
-      <span id="status"></span>
-    </div>
-
-    <p class="note">
-      페이지를 원본 그대로 복사하는 방식이라 텍스트, 도면, 이미지의 해상도와 품질 손실이 없습니다 (래스터화/재압축 없음).<br/>
-      목록의 항목을 드래그하면 순서를 바꿀 수 있습니다.
-    </p>
+    </details>
   </div>
 
   <div class="panel" id="panel-split">
@@ -416,24 +507,45 @@ button,input,select,textarea{font:inherit}.sr-only{position:absolute!important;w
 
   <div class="panel" id="panel-edit">
     <div id="dropzoneEdit" class="dropzone">
-      <div>편집할 PDF 한 개를 드래그 또는 클릭하여 선택</div>
-      <p></p>
-      <input type="file" id="editFileInput" accept="application/pdf" />
+      <div>편집할 PDF를 여기에 놓거나 클릭하세요</div>
+      <p>여러 파일을 한 번에 열거나 작업 중에 더 추가할 수 있습니다.</p>
     </div>
-    <div id="editFileInfo" style="font-size:13px; color:var(--text2); margin-top:10px;"></div>
-
-    <div class="thumbs" id="editThumbs"></div>
-
+    <input type="file" id="editFileInput" accept="application/pdf,.pdf" multiple />
+    <div id="editTools" hidden>
+      <div class="edit-heading">
+        <strong id="editFileInfo" aria-live="polite"></strong>
+        <button class="secondary" id="editAddBtn">＋ PDF 추가</button>
+        <button class="secondary" id="editResetBtn">목록 비우기</button>
+      </div>
+      <div class="edit-toolbar" role="group" aria-label="페이지 편집 도구">
+        <button id="editUndoBtn" title="실행 취소 (Ctrl+Z)">↶ 실행 취소</button>
+        <button id="editRedoBtn" title="다시 실행 (Ctrl+Shift+Z)">↷ 다시 실행</button>
+        <span class="tool-divider"></span>
+        <button id="editSelectBtn">전체 선택</button>
+        <button id="editPrevBtn" title="앞으로 이동 (Alt+←)">← 앞으로</button>
+        <button id="editNextBtn" title="뒤로 이동 (Alt+→)">뒤로 →</button>
+        <button id="editDeleteBtn" title="선택한 페이지 삭제 (Delete)">선택 삭제</button>
+      </div>
+      <p class="edit-help" id="editHelp"><span class="mouse-tip">여러 장을 선택해 함께 끌어 옮기세요. Shift를 누르고 클릭하면 구간을 선택할 수 있습니다.</span><span class="touch-tip">여러 장을 선택한 뒤 페이지 위쪽 점선 손잡이를 끌어 옮기세요.</span></p>
+    </div>
+    <div class="thumbs" id="editThumbs" role="group" aria-label="편집할 페이지" aria-describedby="editHelp"></div>
+    <dialog id="editPreview" aria-labelledby="editPreviewTitle">
+      <header>
+        <strong id="editPreviewTitle"></strong>
+        <button class="secondary" id="editPreviewClose" autofocus>닫기</button>
+      </header>
+      <div id="editPreviewBody"></div>
+      <footer>
+        <button class="secondary" id="editPreviewPrev">‹ 이전</button>
+        <button class="main" id="editPreviewSelect">선택</button>
+        <button class="secondary" id="editPreviewNext">다음 ›</button>
+      </footer>
+    </dialog>
     <div class="actions" id="editActions">
       <button class="main" id="editSaveBtn" disabled>편집 내용 저장</button>
       <button class="secondary" id="printEditBtn" disabled>인쇄</button>
-      <button class="secondary" id="editResetBtn" disabled>되돌리기</button>
       <span id="editStatus"></span>
     </div>
-
-    <p class="note">
-      썸네일을 드래그하면 페이지 순서를 바꿀 수 있고, ✕ 버튼을 누르면 해당 페이지가 삭제 표시됩니다 (다시 누르면 취소). "편집 내용 저장"을 눌러야 실제로 반영된 PDF가 생성됩니다. 페이지를 원본 그대로 복사하므로 해상도 손실이 없습니다.
-    </p>
   </div>
 
   <div class="panel" id="panel-rotate">
@@ -582,11 +694,11 @@ button,input,select,textarea{font:inherit}.sr-only{position:absolute!important;w
   const toolMeta = {
     print:{title:'빠른 인쇄',kicker:'Print',summary:'여러 PDF를 한곳에 모아 파일별로 빠르게 인쇄하세요. 문서는 변환 없이 원본 그대로 열립니다.'},
     viewer:{title:'PDF 뷰어',kicker:'Preview',summary:'다운로드 없이 페이지를 넘기고 확대하며 PDF 내용을 바로 확인하세요.'},
-    merge:{title:'PDF 병합',kicker:'Organize',summary:'여러 파일이나 원하는 페이지만 골라 하나의 PDF로 정리하세요. 드래그로 순서를 바꿀 수 있습니다.'},
+    merge:{title:'PDF 병합',kicker:'Organize',summary:'목록 순서대로 PDF를 합칩니다. 저장 전에 편집 화면에서 페이지를 빼거나 끼워 넣을 수도 있어요.'},
     split:{title:'PDF 분리',kicker:'Organize',summary:'페이지 구간별 또는 한 페이지씩 나눠 ZIP 파일로 한 번에 저장하세요.'},
     pdf2img:{title:'PDF를 이미지로',kicker:'Convert',summary:'PDF의 각 페이지를 선명한 PNG 또는 JPEG 이미지로 변환하세요.'},
     img2pdf:{title:'이미지를 PDF로',kicker:'Convert',summary:'여러 이미지를 원하는 순서로 배치해 하나의 깔끔한 PDF로 만드세요.'},
-    edit:{title:'페이지 편집',kicker:'Edit',summary:'페이지 순서를 바꾸거나 필요 없는 페이지를 제외해 새 PDF로 저장하세요.'},
+    edit:{title:'페이지 편집',kicker:'Edit',summary:'여러 PDF에서 필요한 페이지만 골라 드래그로 순서를 바꾸세요. 원본 파일은 그대로 유지됩니다.'},
     rotate:{title:'페이지 회전',kicker:'Edit',summary:'전체 또는 선택한 페이지만 회전하세요. 원본 품질은 그대로 유지됩니다.'},
     extract:{title:'텍스트 추출',kicker:'Extract',summary:'PDF의 텍스트 레이어를 읽어 편집 가능한 TXT 파일로 저장하세요.'},
     pagenum:{title:'페이지 번호',kicker:'Annotate',summary:'문서의 위나 아래에 원하는 형식의 페이지 번호를 일괄 추가하세요.'},
@@ -629,6 +741,13 @@ button,input,select,textarea{font:inherit}.sr-only{position:absolute!important;w
     panels.forEach(panel => panel.classList.toggle('active',panel.id === panelId));
     const meta = toolMeta[tab.dataset.tab];
     if (meta && currentToolLabel) currentToolLabel.textContent = meta.title;
+    if (tabsWrap.scrollWidth > tabsWrap.clientWidth) {
+      const view = tabsWrap.getBoundingClientRect();
+      const button = tab.getBoundingClientRect();
+      if (button.left < view.left || button.right > view.right) {
+        tabsWrap.scrollLeft += button.left - view.left - (view.width - button.width) / 2;
+      }
+    }
     if (focusPanel) {
       const panel = document.getElementById(panelId);
       requestAnimationFrame(() => panel && panel.focus({preventScroll:true}));
@@ -750,7 +869,7 @@ window.addEventListener('beforeunload', () => {
 });
 (function(){
   // 라이브러리 로딩 실패 감지
-  if (typeof PDFLib === 'undefined' || typeof JSZip === 'undefined' || !pdfjsLib) {
+  if (typeof PDFLib === 'undefined' || typeof JSZip === 'undefined' || !pdfjsLib || !pdfWorkerBlobUrl) {
     document.getElementById('libFailBanner').style.display = 'block';
     document.querySelectorAll('button:not(.tab):not(#themeToggle)').forEach(b => b.disabled = true);
     throw new Error('필수 라이브러리(pdf-lib/JSZip/pdf.js)를 불러오지 못했습니다.');
@@ -807,7 +926,13 @@ function canvasToBlob(canvas, type, quality){
 
 async function loadPdfJs(data){
   const loadingTask = pdfjsLib.getDocument({ data, isEvalSupported: false });
-  const doc = await loadingTask.promise;
+  let doc;
+  try {
+    doc = await loadingTask.promise;
+  } catch (err) {
+    await loadingTask.destroy();
+    throw err;
+  }
   // PDF.js 6에서는 destroy가 loading task로 이동했으므로 기존 호출부에 호환 shim을 제공한다.
   if (typeof doc.destroy !== 'function') {
     Object.defineProperty(doc, 'destroy', { value: () => loadingTask.destroy() });
@@ -824,6 +949,7 @@ function parsePageList(text, max){
       const start = Number(range[1]);
       const end = Number(range[2]);
       if (start > end) throw new Error(`역순 구간은 사용할 수 없습니다: "${part}"`);
+      if (start < 1 || end > max) throw new Error(`전체 ${max}페이지 안에서 구간을 입력해주세요.`);
       for (let page = start; page <= end; page++) out.push(page);
     } else if (/^\d+$/.test(part)) {
       out.push(Number(part));
@@ -860,29 +986,91 @@ window.addEventListener('beforeunload', () => {
 
 document.querySelectorAll('[id$="Status"], #status').forEach(el => el.setAttribute('aria-live', 'polite'));
 
-// R-5: 저장 대화상자에서 취소하거나 실수로 창을 닫아도 마지막 결과물을 다시 저장할 수 있게 보관.
-window.__lastResults = {};
+// 결과는 페이지를 새로 열기 전까지만 보관한다. 저장을 취소해도 다시 생성할 필요가 없다.
+const results = new Map();
 function setupResave(toolKey, actionsElId){
-  const actionsEl = document.getElementById(actionsElId);
-  if (!actionsEl) return null;
+  const actions = document.getElementById(actionsElId);
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'secondary';
   btn.textContent = '다시 저장';
   btn.id = 'resave-' + toolKey;
-  btn.disabled = true;
-  actionsEl.appendChild(btn);
-  btn.addEventListener('click', async () => {
-    const r = window.__lastResults[toolKey];
-    if (!r) return;
-    await saveBlob(r.blob, r.name, r.mime, r.exts);
-  });
-  return btn;
+  btn.hidden = true;
+  actions.insertBefore(btn, actions.querySelector('[aria-live]'));
+  btn.addEventListener('click', () => saveResult(toolKey));
 }
-function markResult(toolKey, blob, name, mime, exts){
-  window.__lastResults[toolKey] = { blob, name, mime, exts };
-  const btn = document.getElementById('resave-' + toolKey);
-  if (btn) btn.disabled = false;
+
+function clearResult(key){
+  results.delete(key);
+  const btn = document.getElementById('resave-' + key);
+  btn.hidden = true;
+  btn.parentElement.querySelector('[aria-live]').textContent = '';
+}
+
+// 파일 선택 창과 병합 결과의 저장 폴더를 분리한다. 탭을 다시 열어도 브라우저가 id별로 기억한다.
+const lastSaveHandles = new Map();
+const canPickSaveLocation = typeof window.showSaveFilePicker === 'function';
+document.getElementById('mergeSaveHint').textContent = canPickSaveLocation
+  ? '다음 병합 때는 마지막으로 저장한 폴더에서 저장 창이 열립니다.'
+  : '이 브라우저에서는 다운로드 설정에 따라 저장됩니다. 직전 폴더를 다시 열려면 데스크톱 Chrome 또는 Edge를 사용하세요.';
+
+async function saveResult(key, result){
+  if (result) results.set(key, result);
+  const current = results.get(key);
+  if (!current) return;
+  const { blob, name, mime, exts, message } = current;
+  const btn = document.getElementById('resave-' + key);
+  const status = btn.parentElement.querySelector('[aria-live]');
+  btn.disabled = true;
+  btn.hidden = false;
+  btn.textContent = '다시 저장';
+  const show = text => {
+    if (results.get(key) === current) status.textContent = text;
+  };
+  try {
+    if (canPickSaveLocation) {
+      const id = key === 'merge' ? 'pdf-studio-merge' : 'pdf-studio-export';
+      const opts = { id, suggestedName: name, types: [{ description: mime, accept: { [mime]: exts } }] };
+      if (lastSaveHandles.has(id)) opts.startIn = lastSaveHandles.get(id);
+      let handle;
+      try {
+        // 처리 시간이 길어 사용자 동작이 만료되면, 저장 위치를 임의로 바꾸지 않고 다시 클릭하도록 한다.
+        if (navigator.userActivation?.isActive !== false) handle = await window.showSaveFilePicker(opts);
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          show('저장을 취소했습니다. ‘다시 저장’으로 이어서 저장할 수 있습니다.');
+          return;
+        }
+        if (err.name !== 'SecurityError') throw err;
+      }
+      if (!handle && result) {
+        btn.textContent = '저장 위치 선택';
+        show('파일 준비 완료. 저장 위치를 선택하세요.');
+        return;
+      }
+      if (handle) {
+        const writable = await handle.createWritable();
+        await writable.write(blob);
+        await writable.close();
+        lastSaveHandles.set(id, handle);
+        show(message);
+        return;
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    show(message + ' · 다운로드 요청됨');
+  } catch (err) {
+    show('저장에 실패했습니다. ‘다시 저장’으로 다른 위치를 선택하세요. ' + err.message);
+  } finally {
+    if (results.get(key) === current) btn.disabled = false;
+  }
 }
 
 // 파일명에 오늘 날짜(YYMMDD)를 붙일 때 사용
@@ -902,12 +1090,37 @@ function dateStamp(){
   const clearBtn = document.getElementById('clearBtn');
   const status = document.getElementById('status');
   const printMergeBtn = document.getElementById('printMergeBtn');
+  const editBtn = document.getElementById('editMergeBtn');
+  const mergeName = document.getElementById('mergeName');
+  const defaultName = () => items[0].file.name.replace(/\.pdf$/i, '') + '_병합';
+  let customName = false;
+  mergeName.addEventListener('input', () => {
+    customName = !!mergeName.value.trim();
+    mergeName.nextElementSibling.hidden = /\.pdf$/i.test(mergeName.value.trim());
+  });
   setupResave('merge', 'mergeActions');
   let dragSrcIndex = null;
   let lastMergedUrl = null;
-  let _draggedMergePage = null; // { file, idx }
+  let draggedMergePage = null;
+  function addSinglePage(file, idx){
+    items.push({ file, label: `${file.name} — 페이지 ${idx+1}`, indices: [idx] });
+    render();
+  }
 
   function render(){
+    revokeManagedUrl(lastMergedUrl);
+    lastMergedUrl = null;
+    printMergeBtn.disabled = true;
+    clearResult('merge');
+    clearBtn.disabled = items.length === 0;
+    editBtn.disabled = !items.length || document.getElementById('panel-edit').getAttribute('aria-busy') === 'true';
+    document.getElementById('mergeNameRow').hidden = items.length === 0;
+    dropzone.classList.toggle('compact', items.length > 0);
+    if (!items.length) customName = false;
+    if (!customName) {
+      mergeName.value = items.length ? defaultName() : '';
+      mergeName.nextElementSibling.hidden = false;
+    }
     list.innerHTML = '';
     items.forEach((item, i) => {
       const row = document.createElement('div');
@@ -915,11 +1128,22 @@ function dateStamp(){
       row.draggable = true;
       row.dataset.index = i;
       row.innerHTML = `
-        <span class="grip">⠿</span>
-        <span class="name">${escapeHtml(item.label)}</span>
-        <button data-remove="${i}" aria-label="삭제">×</button>
+        <span class="grip" aria-hidden="true">⠿ ${i+1}</span>
+        <span class="name" title="${escapeHtml(item.label)}">${escapeHtml(item.label)}</span>
+        <button data-move="-1" aria-label="${i+1}번 항목 위로" ${i === 0 ? 'disabled' : ''}>↑</button>
+        <button data-move="1" aria-label="${i+1}번 항목 아래로" ${i === items.length-1 ? 'disabled' : ''}>↓</button>
+        <button data-remove="${i}" aria-label="${i+1}번 항목 삭제">×</button>
       `;
+      row.querySelectorAll('[data-move]').forEach(button => {
+        button.addEventListener('click', () => {
+          const target = i + Number(button.dataset.move);
+          items.splice(target, 0, items.splice(i, 1)[0]);
+          render();
+          list.children[target].querySelector('button:not(:disabled)')?.focus();
+        });
+      });
       row.addEventListener('dragstart', () => { dragSrcIndex = i; });
+      row.addEventListener('dragend', () => { dragSrcIndex = null; });
       row.addEventListener('dragover', (e) => e.preventDefault());
       row.addEventListener('drop', (e) => {
         e.preventDefault();
@@ -947,11 +1171,11 @@ function dateStamp(){
   list.addEventListener('dragover', (e) => e.preventDefault());
   list.addEventListener('drop', (e) => {
     e.preventDefault();
-    if (_draggedMergePage) {
-      const { file, idx } = _draggedMergePage;
-      items.push({ file, label: `${file.name} — 페이지 ${idx+1}`, indices: [idx] });
-      _draggedMergePage = null;
-      render();
+    if (draggedMergePage) {
+      addSinglePage(draggedMergePage.file, draggedMergePage.idx);
+      draggedMergePage = null;
+    } else if (e.dataTransfer.files.length) {
+      addFiles(e.dataTransfer.files);
     }
   });
 
@@ -971,7 +1195,8 @@ function dateStamp(){
   dropzone.addEventListener('drop', (e) => {
     e.preventDefault();
     dropzone.classList.remove('drag');
-    addFiles(e.dataTransfer.files);
+    if (draggedMergePage) addSinglePage(draggedMergePage.file, draggedMergePage.idx);
+    else addFiles(e.dataTransfer.files);
   });
 
   clearBtn.addEventListener('click', () => { items.length = 0; render(); });
@@ -989,14 +1214,14 @@ function dateStamp(){
   let rangePageCount = 0;
   let rangeLoadGeneration = 0;
 
-  function parseRangePages(text, max){
-    return parsePageList(text, max);
-  }
-
   async function setRangeFile(f){
     if (!f || (f.type !== 'application/pdf' && !f.name.toLowerCase().endsWith('.pdf'))) return;
     const generation = ++rangeLoadGeneration;
     rangeFile = f;
+    rangePageCount = 0;
+    rangeInput.value = '';
+    rangeThumbs.replaceChildren();
+    rangeHint.style.display = rangeActions.style.display = 'none';
     rangeInfo.textContent = `${f.name} (미리보기 불러오는 중...)`;
     try {
       const bytes = await f.arrayBuffer();
@@ -1009,8 +1234,18 @@ function dateStamp(){
       rangeThumbs.querySelectorAll('.edit-cell').forEach((cell, idx) => {
         cell.draggable = true;
         cell.style.cursor = 'grab';
-        cell.addEventListener('dragstart', () => { _draggedMergePage = { file: rangeFile, idx }; });
-        cell.addEventListener('dragend', () => { _draggedMergePage = null; });
+        cell.setAttribute('role','button');
+        cell.setAttribute('aria-label', `${idx+1}쪽을 병합 목록에 추가`);
+        cell.tabIndex = 0;
+        cell.addEventListener('click', () => addSinglePage(f, idx));
+        cell.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            addSinglePage(f, idx);
+          }
+        });
+        cell.addEventListener('dragstart', () => { draggedMergePage = { file: f, idx }; });
+        cell.addEventListener('dragend', () => { draggedMergePage = null; });
       });
       rangeInfo.textContent = `${f.name} — 총 ${rangePageCount}페이지`;
       rangeHint.style.display = 'block';
@@ -1033,7 +1268,7 @@ function dateStamp(){
     try {
       const text = rangeInput.value.trim();
       if (!rangeFile) throw new Error('먼저 PDF 파일을 선택해주세요.');
-      const pageNums = parseRangePages(text, rangePageCount);
+      const pageNums = parsePageList(text, rangePageCount);
       const indices = pageNums.map(n => n - 1);
       const label = `${rangeFile.name} — 페이지 ${text}`;
       items.push({ file: rangeFile, label, indices });
@@ -1045,6 +1280,12 @@ function dateStamp(){
   });
 
   mergeBtn.addEventListener('click', async () => {
+    const panel = document.getElementById('panel-merge');
+    const baseName = mergeName.value.trim().replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]/g, '_').trim() || defaultName();
+    const name = baseName + '.pdf';
+    mergeName.value = baseName;
+    mergeName.nextElementSibling.hidden = false;
+    panel.inert = true;
     status.textContent = '병합 중...';
     mergeBtn.disabled = true;
     try {
@@ -1070,14 +1311,23 @@ function dateStamp(){
       const blob = new Blob([out], { type: 'application/pdf' });
       lastMergedUrl = replaceManagedUrl(lastMergedUrl, blob);
       printMergeBtn.disabled = false;
-      await saveBlob(blob, 'merged.pdf', 'application/pdf', ['.pdf']);
-      markResult('merge', blob, 'merged.pdf', 'application/pdf', ['.pdf']);
-      status.textContent = '병합 완료';
+      await saveResult('merge', { blob, name, mime: 'application/pdf', exts: ['.pdf'], message: `${merged.getPageCount()}페이지 병합 완료` });
     } catch(err) {
       status.textContent = '오류: ' + err.message;
       console.error(err);
+    } finally {
+      panel.inert = false;
+      mergeBtn.disabled = items.length === 0;
     }
-    mergeBtn.disabled = items.length === 0;
+  });
+
+  editBtn.addEventListener('click', () => {
+    const search = document.getElementById('toolSearch');
+    search.value = '';
+    search.dispatchEvent(new Event('input'));
+    document.getElementById('tab-edit').click();
+    document.getElementById('panel-edit').scrollIntoView({ block: 'start' });
+    editor.add(items.slice());
   });
 
   printMergeBtn.addEventListener('click', () => printPdfUrl(lastMergedUrl));
@@ -1102,8 +1352,6 @@ function printPdfUrl(url){
   setTimeout(tryPrint, 2500); // load 이벤트가 안 잡히는 브라우저용 대체 타이머
 }
 
-let _lastSaveHandle = null; // 이 탭이 열려있는 동안만 마지막 저장 위치를 기억
-
 const previewRenderGenerations = new WeakMap();
 async function renderPreviewThumbs(containerEl, pdf){
   const generation = (previewRenderGenerations.get(containerEl) || 0) + 1;
@@ -1125,36 +1373,6 @@ async function renderPreviewThumbs(containerEl, pdf){
     cell.insertBefore(canvas, cell.firstChild);
     containerEl.appendChild(cell);
   }
-  return true;
-}
-
-async function saveBlob(blob, suggestedName, mimeType, extensions){
-  if (window.showSaveFilePicker) {
-    try {
-      const opts = {
-        suggestedName,
-        types: [{ description: mimeType, accept: { [mimeType]: extensions } }]
-      };
-      if (_lastSaveHandle) opts.startIn = _lastSaveHandle;
-      const handle = await window.showSaveFilePicker(opts);
-      _lastSaveHandle = handle;
-      const writable = await handle.createWritable();
-      await writable.write(blob);
-      await writable.close();
-      return true;
-    } catch(err) {
-      if (err && err.name === 'AbortError') return false; // 사용자가 취소함
-      // showSaveFilePicker 실패 시 기존 다운로드 방식으로 대체
-    }
-  }
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = suggestedName;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
   return true;
 }
 
@@ -1213,16 +1431,6 @@ async function saveBlob(blob, suggestedName, mimeType, extensions){
   clearBtn.addEventListener('click', () => { files.forEach(item => revokeManagedUrl(item.url)); files.length = 0; render(); });
 })();
 
-// 탭 전환
-document.querySelectorAll('.tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    tab.classList.add('active');
-    document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
-  });
-});
-
 // 분리 기능
 (function(){
   let splitFile = null;
@@ -1246,6 +1454,7 @@ document.querySelectorAll('.tab').forEach(tab => {
   async function setSplitFile(f){
     if (!f || (f.type !== 'application/pdf' && !f.name.toLowerCase().endsWith('.pdf'))) return;
     const generation = ++loadGeneration;
+    clearResult('split');
     splitFile = f;
     splitBtn.disabled = true;
     try {
@@ -1329,9 +1538,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 
       const zipBlob = await zip.generateAsync({ type: 'blob' });
       const zipName = `${baseName}_분리.zip`;
-      await saveBlob(zipBlob, zipName, 'application/zip', ['.zip']);
-      markResult('split', zipBlob, zipName, 'application/zip', ['.zip']);
-      splitStatus.textContent = `${ranges.length}개 파일로 분리 완료`;
+      await saveResult('split', { blob: zipBlob, name: zipName, mime: 'application/zip', exts: ['.zip'], message: `${ranges.length}개 파일로 분리 완료` });
     } catch(err) {
       splitStatus.textContent = '오류: ' + err.message;
       console.error(err);
@@ -1352,6 +1559,7 @@ document.querySelectorAll('.tab').forEach(tab => {
   setupResave('pdf2img', 'pdf2imgActions');
 
   function render(){
+    clearResult('pdf2img');
     listEl.innerHTML = '';
     files.forEach((f, i) => {
       const row = document.createElement('div');
@@ -1435,9 +1643,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 
       const zipBlob = await zip.generateAsync({ type: 'blob' });
       const zipName = files.length === 1 ? `${files[0].name.replace(/\.pdf$/i,'')}_이미지.zip` : '변환된_이미지.zip';
-      await saveBlob(zipBlob, zipName, 'application/zip', ['.zip']);
-      markResult('pdf2img', zipBlob, zipName, 'application/zip', ['.zip']);
-      status.textContent = `${files.length}개 PDF, 총 ${totalPages}개 이미지로 변환 완료`;
+      await saveResult('pdf2img', { blob: zipBlob, name: zipName, mime: 'application/zip', exts: ['.zip'], message: `${files.length}개 PDF, 총 ${totalPages}개 이미지로 변환 완료` });
     } catch(err) {
       status.textContent = '오류: ' + err.message;
       console.error(err);
@@ -1462,6 +1668,10 @@ document.querySelectorAll('.tab').forEach(tab => {
   let thumbUrls = [];
 
   function render(){
+    clearResult('img2pdf');
+    revokeManagedUrl(lastImg2pdfUrl);
+    lastImg2pdfUrl = null;
+    printImg2pdfBtn.disabled = true;
     thumbUrls.forEach(revokeManagedUrl);
     thumbUrls = [];
     thumbsEl.innerHTML = '';
@@ -1586,9 +1796,7 @@ document.querySelectorAll('.tab').forEach(tab => {
       const blob = new Blob([outBytes], { type: 'application/pdf' });
       lastImg2pdfUrl = replaceManagedUrl(lastImg2pdfUrl, blob);
       printImg2pdfBtn.disabled = false;
-      await saveBlob(blob, 'images_to.pdf', 'application/pdf', ['.pdf']);
-      markResult('img2pdf', blob, 'images_to.pdf', 'application/pdf', ['.pdf']);
-      status.textContent = '변환 완료';
+      await saveResult('img2pdf', { blob, name: 'images_to.pdf', mime: 'application/pdf', exts: ['.pdf'], message: '변환 완료' });
     } catch(err) {
       status.textContent = '오류: ' + err.message;
       console.error(err);
@@ -1599,142 +1807,432 @@ document.querySelectorAll('.tab').forEach(tab => {
   printImg2pdfBtn.addEventListener('click', () => printPdfUrl(lastImg2pdfUrl));
 })();
 
-// 편집 (페이지 순서 변경/삭제)
-(function(){
-  let srcFile = null;
-  let srcBytes = null;
-  let pageOrder = [];      // 원본 페이지 인덱스(0-base)를 현재 화면 순서대로 담는 배열
-  let removed = [];        // pageOrder와 같은 길이의 boolean 배열 (해당 위치 삭제 여부)
-  let thumbDataUrls = [];  // 원본 페이지 인덱스 -> 썸네일 dataURL
-  let lastEditUrl = null;
-  let dragSrcPos = null;
-  let loadGeneration = 0;
-
-  const dropzone = document.getElementById('dropzoneEdit');
-  const fileInput = document.getElementById('editFileInput');
-  const fileInfo = document.getElementById('editFileInfo');
-  const thumbsEl = document.getElementById('editThumbs');
-  const saveBtn = document.getElementById('editSaveBtn');
-  const resetBtn = document.getElementById('editResetBtn');
-  const printBtn = document.getElementById('printEditBtn');
-  const status = document.getElementById('editStatus');
+// 편집 목록과 실행 취소 기록은 같은 페이지 객체를 공유한다. 이동해도 원본과 미리보기는 복제하지 않는다.
+const editor = (function(){
+  const $ = id => document.getElementById(id);
+  const panel = $('panel-edit');
+  const grid = $('editThumbs');
+  const input = $('editFileInput');
+  const dropzone = $('dropzoneEdit');
+  const status = $('editStatus');
+  const undo = [], redo = [];
+  let pages = [], selected = new Set(), anchor = null;
+  let lastUrl = null, busy = false;
   setupResave('edit', 'editActions');
 
-  async function loadFile(f){
-    if (!f || (f.type !== 'application/pdf' && !f.name.toLowerCase().endsWith('.pdf'))) return;
-    const generation = ++loadGeneration;
-    srcFile = f;
-    status.textContent = '페이지를 불러오는 중...';
-    saveBtn.disabled = true;
-    printBtn.disabled = true;
-    resetBtn.disabled = true;
-    revokeManagedUrl(lastEditUrl);
-    lastEditUrl = null;
-    try {
-      const bytes = await f.arrayBuffer();
-      const pdf = await loadPdfJs(bytes.slice(0));
-      if (generation !== loadGeneration) { pdf.destroy(); return; }
-      const nextThumbDataUrls = [];
-
-      for (let i = 0; i < pdf.numPages; i++) {
-        if (generation !== loadGeneration) { pdf.destroy(); return; }
-        status.textContent = `미리보기 생성 중... (${i+1}/${pdf.numPages})`;
-        const page = await pdf.getPage(i + 1);
-        const baseViewport = page.getViewport({ scale: 1 });
-        const viewport = page.getViewport({ scale: getSafeRenderScale(baseViewport.width, baseViewport.height, 0.3) });
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.floor(viewport.width));
-        canvas.height = Math.max(1, Math.floor(viewport.height));
-        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-        nextThumbDataUrls.push(canvas.toDataURL('image/jpeg', 0.7));
-      }
-
-      if (generation !== loadGeneration) { pdf.destroy(); return; }
-      srcBytes = bytes;
-      thumbDataUrls = nextThumbDataUrls;
-      pageOrder = Array.from({length: pdf.numPages}, (_, i) => i);
-      removed = pageOrder.map(() => false);
-      fileInfo.textContent = `${f.name} — 총 ${pdf.numPages}페이지`;
-      pdf.destroy();
-      renderThumbs();
-      saveBtn.disabled = false;
-      resetBtn.disabled = false;
-      status.textContent = '';
-    } catch (err) {
-      if (generation !== loadGeneration) return;
-      fileInfo.textContent = '파일을 읽을 수 없습니다: ' + err.message;
-      status.textContent = '오류: ' + err.message;
-      alert('편집할 PDF를 불러올 수 없습니다: ' + err.message);
-    }
-  }
-
-  function renderThumbs(){
-    thumbsEl.innerHTML = '';
-    pageOrder.forEach((origIdx, pos) => {
-      const cell = document.createElement('div');
-      cell.className = 'edit-cell' + (removed[pos] ? ' removed' : '');
-      cell.draggable = true;
-      cell.dataset.pos = pos;
-      cell.innerHTML = `
-        <img src="${thumbDataUrls[origIdx]}" />
-        <span class="page-num">${pos+1}</span>
-        <button class="del-btn" data-pos="${pos}" aria-label="삭제 토글">${removed[pos] ? '↺' : '✕'}</button>
-      `;
-      cell.addEventListener('dragstart', () => { dragSrcPos = pos; });
-      cell.addEventListener('dragover', (e) => e.preventDefault());
-      cell.addEventListener('drop', (e) => {
-        e.preventDefault();
-        if (dragSrcPos === null || dragSrcPos === pos) return;
-        const movedPage = pageOrder.splice(dragSrcPos, 1)[0];
-        const movedFlag = removed.splice(dragSrcPos, 1)[0];
-        pageOrder.splice(pos, 0, movedPage);
-        removed.splice(pos, 0, movedFlag);
-        dragSrcPos = null;
-        renderThumbs();
-      });
-      cell.querySelector('.del-btn').addEventListener('click', () => {
-        removed[pos] = !removed[pos];
-        renderThumbs();
-      });
-      thumbsEl.appendChild(cell);
+  function updateControls(){
+    const count = pages.length;
+    const n = selected.size;
+    const files = new Set(pages.map(p => p.file)).size;
+    $('editFileInfo').textContent = `PDF ${files}개 · ${count}페이지` + (n ? ` · ${n}장 선택` : '');
+    $('editTools').hidden = !count && !undo.length && !redo.length;
+    dropzone.hidden = !!count;
+    $('editMergeBtn').textContent = count ? '편집에 추가' : '페이지 편집';
+    $('editMergeBtn').title = count ? '현재 편집 중인 문서의 맨 뒤에 추가합니다.' : '목록을 편집 화면에서 엽니다.';
+    $('editMergeBtn').disabled = busy || !$('list').childElementCount;
+    $('editAddBtn').textContent = n ? '＋ 선택 뒤에 PDF 삽입' : '＋ PDF 추가';
+    $('editUndoBtn').disabled = !undo.length;
+    $('editRedoBtn').disabled = !redo.length;
+    $('editResetBtn').disabled = $('editSelectBtn').disabled = !count;
+    $('editSelectBtn').textContent = n ? '선택 해제' : '전체 선택';
+    $('editDeleteBtn').disabled = !n;
+    $('editPrevBtn').disabled = !n || selected.has(pages[0]);
+    $('editNextBtn').disabled = !n || selected.has(pages[count - 1]);
+    $('editSaveBtn').disabled = !count || busy;
+    $('printEditBtn').disabled = !lastUrl || busy;
+    grid.querySelectorAll('.page-choice').forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(selected.has(pages[i])));
     });
   }
 
-  resetBtn.addEventListener('click', () => { if (srcFile) loadFile(srcFile); });
+  function select(group, start = null){
+    selected = new Set(group);
+    anchor = start;
+    updateControls();
+  }
 
-  dropzone.addEventListener('click', () => fileInput.click());
-  fileInput.addEventListener('change', (e) => loadFile(e.target.files[0]));
-  dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag'); });
-  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
-  dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('drag'); loadFile(e.dataTransfer.files[0]); });
+  function render(){
+    const fragment = document.createDocumentFragment();
+    pages.forEach((page, i) => {
+      const cell = document.createElement('div');
+      cell.className = 'edit-cell';
+      cell.dataset.pos = i;
+      const label = `${page.file.name} · ${page.index + 1}쪽`;
+      cell.innerHTML = `
+        <button type="button" class="page-choice" aria-label="${i+1}번, ${escapeHtml(label)} 선택">
+          <span class="page-handle" aria-hidden="true"><span class="page-check"></span>${i+1}<span class="page-grip"></span></span>
+          <img draggable="false" alt="" src="${page.thumb}">
+          <span class="page-origin"><span>${escapeHtml(page.file.name)}</span>${page.index+1}쪽</span>
+        </button>
+        <button type="button" class="page-open" title="크게 보기" aria-label="${i+1}번 페이지 크게 보기">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M10 7v6M7 10h6M15 15l6 6"/></svg>
+        </button>
+        <button type="button" class="del-btn" aria-label="${i+1}번 페이지 삭제" title="이 페이지 삭제">×</button>`;
+      cell.title = label;
+      fragment.appendChild(cell);
+    });
+    grid.replaceChildren(fragment);
+    updateControls();
+  }
 
-  saveBtn.addEventListener('click', async () => {
-    status.textContent = '저장 중...';
-    saveBtn.disabled = true;
+  function apply(next, message, selection = []){
+    pages = next;
+    selected = new Set(selection);
+    anchor = selection[0] || null;
+    revokeManagedUrl(lastUrl);
+    lastUrl = null;
+    clearResult('edit');
+    render();
+    status.textContent = message;
+  }
+
+  function change(next, message, selection){
+    undo.push(pages);
+    if (undo.length > 30) undo.shift();
+    redo.length = 0;
+    apply(next, message, selection);
+  }
+
+  function historyStep(from, to, message){
+    if (busy || !from.length) return;
+    to.push(pages);
+    apply(from.pop(), message);
+  }
+
+  function remove(group){
+    if (!group.size || busy) return;
+    change(pages.filter(p => !group.has(p)), `${group.size}장 삭제 · 실행 취소로 복원할 수 있습니다.`);
+  }
+
+  function move(slot, group){
+    if (busy || !group.size) return;
+    const moving = pages.filter(p => group.has(p));
+    const rest = pages.filter(p => !group.has(p));
+    const index = pages.slice(0, slot).filter(p => !group.has(p)).length;
+    const next = [...rest.slice(0,index), ...moving, ...rest.slice(index)];
+    if (next.every((p,i) => p === pages[i])) return;
+    change(next, `${moving.length}장을 ${index+1}번째 위치로 옮겼습니다.`, moving);
+    grid.children[index]?.querySelector('button').focus({preventScroll:true});
+  }
+
+  function step(direction){
+    const i = direction < 0 ? pages.findIndex(p => selected.has(p)) : pages.findLastIndex(p => selected.has(p));
+    if (i < 0 || !pages[i + direction]) return;
+    move(direction < 0 ? i - 1 : i + 2, selected);
+    grid.querySelector('[aria-pressed="true"]')?.scrollIntoView({block:'nearest'});
+  }
+
+  const preview = $('editPreview');
+  const previewBody = $('editPreviewBody');
+  let previewIndex = 0, previewGeneration = 0;
+
+  function syncPreviewSelection(){
+    const active = selected.has(pages[previewIndex]);
+    $('editPreviewSelect').textContent = active ? '선택 해제' : '이 페이지 선택';
+    $('editPreviewSelect').setAttribute('aria-pressed', String(active));
+  }
+
+  async function showPreview(i){
+    if (!pages[i]) return;
+    const generation = ++previewGeneration;
+    previewIndex = i;
+    const {file,index} = pages[i];
+    $('editPreviewTitle').textContent = `${i+1} / ${pages.length}　${file.name} · ${index+1}쪽`;
+    $('editPreviewPrev').disabled = i === 0;
+    $('editPreviewNext').disabled = i === pages.length-1;
+    syncPreviewSelection();
+    previewBody.textContent = '페이지를 여는 중…';
+    if (!preview.open) preview.showModal();
+    let pdf;
     try {
-      const keepIndices = pageOrder.filter((_, pos) => !removed[pos]);
-      if (keepIndices.length === 0) throw new Error('남아있는 페이지가 없습니다');
-      const src = await loadPdfDoc(srcBytes.slice(0));
-      const out = await PDFLib.PDFDocument.create();
-      const pages = await out.copyPages(src, keepIndices);
-      pages.forEach(p => out.addPage(p));
-      const outBytes = await out.save();
-      const blob = new Blob([outBytes], { type: 'application/pdf' });
-      lastEditUrl = replaceManagedUrl(lastEditUrl, blob);
-      printBtn.disabled = false;
-      const baseName = srcFile.name.replace(/\.pdf$/i, '');
-      const outName = `${baseName}_편집.pdf`;
-      await saveBlob(blob, outName, 'application/pdf', ['.pdf']);
-      markResult('edit', blob, outName, 'application/pdf', ['.pdf']);
-      status.textContent = `저장 완료 (${keepIndices.length}페이지)`;
+      pdf = await loadPdfJs(await file.arrayBuffer());
+      if (generation !== previewGeneration) return;
+      const page = await pdf.getPage(index+1);
+      const base = page.getViewport({scale:1});
+      const viewport = page.getViewport({scale:Math.min(1600 / base.width, 2200 / base.height)});
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1,Math.floor(viewport.width));
+      canvas.height = Math.max(1,Math.floor(viewport.height));
+      canvas.setAttribute('aria-label', $('editPreviewTitle').textContent);
+      await page.render({canvasContext:canvas.getContext('2d'), viewport}).promise;
+      if (generation === previewGeneration) previewBody.replaceChildren(canvas);
     } catch(err) {
-      status.textContent = '오류: ' + err.message;
-      console.error(err);
+      if (generation === previewGeneration) previewBody.textContent = '미리보기 오류 · ' + err.message;
+    } finally {
+      await pdf?.destroy();
     }
-    saveBtn.disabled = false;
+  }
+  $('editPreviewClose').onclick = () => preview.close();
+  $('editPreviewPrev').onclick = () => showPreview(previewIndex - 1);
+  $('editPreviewNext').onclick = () => showPreview(previewIndex + 1);
+  $('editPreviewSelect').onclick = () => {
+    togglePage(pages[previewIndex]);
+    syncPreviewSelection();
+  };
+  preview.onclose = () => {
+    previewGeneration++;
+    previewBody.replaceChildren();
+  };
+  preview.onkeydown = e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      showPreview(previewIndex + (e.key === 'ArrowLeft' ? -1 : 1));
+    }
+  };
+
+  function togglePage(page){
+    if (selected.has(page)) selected.delete(page);
+    else selected.add(page);
+    anchor = selected.has(page) ? page : null;
+    updateControls();
+  }
+
+  grid.addEventListener('click', event => {
+    const cell = event.target.closest('.edit-cell');
+    if (!cell || busy) return;
+    const i = Number(cell.dataset.pos);
+    const page = pages[i];
+    if (event.target.closest('.page-open')) {
+      showPreview(i);
+      return;
+    }
+    if (event.target.closest('.del-btn')) {
+      remove(new Set([page]));
+      grid.children[Math.min(i,pages.length-1)]?.querySelector('button').focus({preventScroll:true});
+      return;
+    }
+    if (event.shiftKey && anchor) {
+      const start = pages.indexOf(anchor);
+      select(pages.slice(Math.min(start,i), Math.max(start,i)+1), anchor);
+    } else {
+      togglePage(page);
+    }
+  });
+  $('editDeleteBtn').onclick = () => remove(selected);
+  $('editUndoBtn').onclick = () => historyStep(undo, redo, '실행을 취소했습니다.');
+  $('editRedoBtn').onclick = () => historyStep(redo, undo, '다시 실행했습니다.');
+  $('editResetBtn').onclick = () => change([], '목록을 비웠습니다. 실행 취소로 복원할 수 있습니다.');
+  $('editSelectBtn').onclick = () => select(selected.size ? [] : pages);
+  $('editPrevBtn').onclick = () => step(-1);
+  $('editNextBtn').onclick = () => step(1);
+
+  document.addEventListener('keydown', e => {
+    if (!panel.classList.contains('active') || busy || preview.open || e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.key === 'Escape') {
+      cancelDrag();
+      select([]);
+    }
+    if (drag) return;
+    const mod = e.ctrlKey || e.metaKey;
+    const key = e.key.toLowerCase();
+    if (mod && key === 'z') (e.shiftKey ? $('editRedoBtn') : $('editUndoBtn')).click();
+    else if (mod && key === 'y') $('editRedoBtn').click();
+    else if (mod && key === 'a' && pages.length) select(pages);
+    else if (e.key === 'Delete' && selected.size) remove(selected);
+    else if (e.altKey && key === 'arrowleft') step(-1);
+    else if (e.altKey && key === 'arrowright') step(1);
+    else return;
+    e.preventDefault();
   });
 
-  printBtn.addEventListener('click', () => printPdfUrl(lastEditUrl));
+  function setBusy(value){
+    busy = value;
+    panel.setAttribute('aria-busy', String(value));
+    $('editTools').inert = grid.inert = dropzone.inert = value;
+    updateControls();
+  }
+
+  // 한 번에 추가한 파일을 모두 읽은 뒤 한 단계로 반영한다. 실패해도 기존 편집 내용은 남는다.
+  async function add(items, slot = pages.length){
+    if (busy || !items.length) return;
+    setBusy(true);
+    const incoming = [];
+    let currentName;
+    try {
+      for (const {file, indices} of items) {
+        currentName = file.name;
+        status.textContent = `${file.name} 여는 중…`;
+        const pdf = await loadPdfJs(await file.arrayBuffer());
+        try {
+          const targets = indices ?? Array.from({length:pdf.numPages}, (_, i) => i);
+          for (const [pos,index] of targets.entries()) {
+            status.textContent = `${file.name} · 미리보기 ${pos+1} / ${targets.length}`;
+            const page = await pdf.getPage(index + 1);
+            const base = page.getViewport({scale:1});
+            const viewport = page.getViewport({scale: Math.min(2, 360 / Math.max(base.width,base.height))});
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(viewport.width));
+            canvas.height = Math.max(1, Math.round(viewport.height));
+            await page.render({canvasContext:canvas.getContext('2d'), viewport}).promise;
+            incoming.push({file, index, thumb:canvas.toDataURL('image/jpeg',0.82)});
+            canvas.width = canvas.height = 0;
+            page.cleanup();
+          }
+        } finally {
+          await pdf.destroy();
+        }
+      }
+      change([...pages.slice(0,slot), ...incoming, ...pages.slice(slot)], `${slot+1}번째 위치에 ${incoming.length}장을 추가했습니다.`);
+    } catch (err) {
+      status.textContent = `${currentName} 파일을 읽을 수 없어 이번 추가를 취소했습니다. ${err.message}`;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const afterSelection = () => selected.size ? pages.findLastIndex(p => selected.has(p)) + 1 : pages.length;
+  function addFiles(files, slot){
+    const items = Array.from(files).filter(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name)).map(file => ({file}));
+    if (!items.length) { status.textContent = 'PDF 파일을 선택하세요.'; return; }
+    add(items, slot);
+  }
+  dropzone.onclick = $('editAddBtn').onclick = () => input.click();
+  input.onchange = () => {
+    addFiles(input.files, afterSelection());
+    input.value = '';
+  };
+
+  // 마우스는 카드 전체로, 터치는 상단 손잡이로 이동한다. 카드 본문에서는 터치 스크롤이 가능하다.
+  let drag = null, marker = null, scrollFrame = null;
+  function clearMarker(){
+    marker?.classList.remove('drop-before', 'drop-after');
+    marker = null;
+  }
+
+  function insertionSlot(x, y){
+    clearMarker();
+    const bounds = grid.getBoundingClientRect();
+    if (!pages.length || x < bounds.left-18 || x > bounds.right+18 || y < bounds.top-18 || y > bounds.bottom+18) return null;
+    // 칸 사이의 여백도 가장 가까운 페이지의 드롭 영역에 포함한다.
+    const first = grid.firstElementChild.getBoundingClientRect();
+    const styles = getComputedStyle(grid);
+    const dx = first.width + parseFloat(styles.columnGap);
+    const dy = first.height + parseFloat(styles.rowGap);
+    const columns = Math.max(1, Math.round((bounds.width + parseFloat(styles.columnGap)) / dx));
+    const col = Math.max(0, Math.min(columns-1, Math.round((x-first.left-first.width/2)/dx)));
+    const row = Math.max(0, Math.round((y-first.top-first.height/2)/dy));
+    const i = Math.min(pages.length-1, row*columns+col);
+    marker = grid.children[i];
+    const rect = marker.getBoundingClientRect();
+    const after = x >= rect.left + rect.width/2;
+    marker.classList.add(after ? 'drop-after' : 'drop-before');
+    return i + Number(after);
+  }
+
+  panel.addEventListener('dragover', e => {
+    if (!e.dataTransfer.types.includes('Files')) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = busy ? 'none' : 'copy';
+    if (busy) return;
+    dropzone.classList.add('drag');
+    insertionSlot(e.clientX,e.clientY);
+  });
+  function endFileDrag(){
+    dropzone.classList.remove('drag');
+    clearMarker();
+  }
+  panel.addEventListener('dragleave', e => {
+    if (!panel.contains(e.relatedTarget)) endFileDrag();
+  });
+  panel.addEventListener('drop', e => {
+    e.preventDefault();
+    const slot = insertionSlot(e.clientX,e.clientY) ?? afterSelection();
+    endFileDrag();
+    if (!busy) addFiles(e.dataTransfer.files, slot);
+  });
+
+  function cancelDrag(){
+    if (!drag) return;
+    cancelAnimationFrame(scrollFrame);
+    drag.ghost?.remove();
+    grid.querySelectorAll('.moving').forEach(el => el.classList.remove('moving'));
+    clearMarker();
+    const id = drag.id;
+    drag = null;
+    if (grid.hasPointerCapture(id)) grid.releasePointerCapture(id);
+  }
+
+  grid.addEventListener('pointerdown', e => {
+    const choice = e.target.closest('.page-choice');
+    if (!choice || busy || !e.isPrimary || e.button !== 0) return;
+    if (e.pointerType === 'touch' && !e.target.closest('.page-handle')) return;
+    const cell = choice.closest('.edit-cell');
+    const page = pages[Number(cell.dataset.pos)];
+    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, group:selected.has(page) ? selected : new Set([page])};
+  });
+
+  function autoScroll(){
+    if (!drag?.ghost) return;
+    const speed = drag.y < 65 ? -14 : drag.y > innerHeight-80 ? 14 : 0;
+    if (speed) {
+      window.scrollBy({top:speed, behavior:'instant'});
+      insertionSlot(drag.x, drag.y);
+    }
+    scrollFrame = requestAnimationFrame(autoScroll);
+  }
+
+  window.addEventListener('pointermove', e => {
+    if (drag?.id !== e.pointerId) return;
+    if (!drag.ghost) {
+      if (Math.hypot(e.clientX-drag.x, e.clientY-drag.y) < 6) return;
+      grid.setPointerCapture(e.pointerId);
+      drag.ghost = document.createElement('div');
+      drag.ghost.className = 'drag-label';
+      drag.ghost.textContent = `${drag.group.size}장 이동`;
+      document.body.appendChild(drag.ghost);
+      pages.forEach((p,i) => { if (drag.group.has(p)) grid.children[i].classList.add('moving'); });
+      autoScroll();
+    }
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    drag.ghost.style.transform = `translate(${e.clientX+12}px, ${e.clientY+14}px)`;
+    insertionSlot(e.clientX,e.clientY);
+  });
+  window.addEventListener('pointerup', e => {
+    if (drag?.id !== e.pointerId) return;
+    const slot = drag.ghost ? insertionSlot(e.clientX,e.clientY) : null;
+    const group = drag.group;
+    cancelDrag();
+    if (slot !== null) move(slot, group);
+  });
+  window.addEventListener('pointercancel', cancelDrag);
+  window.addEventListener('blur', cancelDrag);
+  // 터치 시작 시 손잡이에서 그리드로 캡처가 넘어갈 때 발생하는 이벤트는 무시한다.
+  grid.addEventListener('lostpointercapture', e => {
+    if (e.target === grid && e.pointerId === drag?.id) cancelDrag();
+  });
+
+  $('editSaveBtn').onclick = async () => {
+    if (busy || !pages.length) return;
+    setBusy(true);
+    status.textContent = 'PDF 만드는 중…';
+    try {
+      // 원본별로 한 번씩 복사한 후 화면 순서로 배치한다. 미리보기 이미지는 출력에 사용하지 않는다.
+      const groups = new Map();
+      for (const page of pages) {
+        if (!groups.has(page.file)) groups.set(page.file, []);
+        groups.get(page.file).push(page);
+      }
+      const out = await PDFLib.PDFDocument.create();
+      const copies = new Map();
+      for (const [file, group] of groups) {
+        const src = await loadPdfDoc(await file.arrayBuffer());
+        const copied = await out.copyPages(src, group.map(p => p.index));
+        group.forEach((p,i) => copies.set(p, copied[i]));
+      }
+      pages.forEach(p => out.addPage(copies.get(p)));
+      const blob = new Blob([await out.save()], {type:'application/pdf'});
+      lastUrl = replaceManagedUrl(lastUrl, blob);
+      const name = pages[0].file.name.replace(/\.pdf$/i,'') + '_편집.pdf';
+      await saveResult('edit', {blob, name, mime:'application/pdf', exts:['.pdf'], message:`${pages.length}페이지 저장 완료`});
+    } catch (err) {
+      status.textContent = 'PDF를 만들지 못했습니다. ' + err.message;
+    } finally {
+      setBusy(false);
+    }
+  };
+  $('printEditBtn').onclick = () => printPdfUrl(lastUrl);
+  return {add};
 })();
 
 // 회전
@@ -1785,6 +2283,7 @@ document.querySelectorAll('.tab').forEach(tab => {
   async function setFile(f){
     if (!f || (f.type !== 'application/pdf' && !f.name.toLowerCase().endsWith('.pdf'))) return;
     const generation = ++loadGeneration;
+    clearResult('rotate');
     srcFile = f;
     fileInfo.textContent = `${f.name} 선택됨 (미리보기 불러오는 중...)`;
     btn.disabled = true;
@@ -1839,9 +2338,7 @@ document.querySelectorAll('.tab').forEach(tab => {
       printBtn.disabled = false;
       const baseName = srcFile.name.replace(/\.pdf$/i, '');
       const outName = `${baseName}_회전.pdf`;
-      await saveBlob(blob, outName, 'application/pdf', ['.pdf']);
-      markResult('rotate', blob, outName, 'application/pdf', ['.pdf']);
-      status.textContent = '회전 완료';
+      await saveResult('rotate', { blob, name: outName, mime: 'application/pdf', exts: ['.pdf'], message: '회전 완료' });
     } catch(err) {
       status.textContent = '오류: ' + err.message;
       console.error(err);
@@ -1865,10 +2362,12 @@ document.querySelectorAll('.tab').forEach(tab => {
 
   async function setFile(f){
     if (!f || (f.type !== 'application/pdf' && !f.name.toLowerCase().endsWith('.pdf'))) return;
+    clearResult('extract');
     srcFile = f;
     fileInfo.textContent = `${f.name} 선택됨`;
     btn.disabled = false;
     preview.style.display = 'none';
+    preview.value = '';
   }
 
   dropzone.addEventListener('click', () => fileInput.click());
@@ -1898,9 +2397,7 @@ document.querySelectorAll('.tab').forEach(tab => {
       const baseName = srcFile.name.replace(/\.pdf$/i, '');
       const blob = new Blob([fullText], { type: 'text/plain;charset=utf-8' });
       const outName = `${baseName}_텍스트.txt`;
-      await saveBlob(blob, outName, 'text/plain', ['.txt']);
-      markResult('extract', blob, outName, 'text/plain', ['.txt']);
-      status.textContent = `${pdf.numPages}페이지에서 추출 완료`;
+      await saveResult('extract', { blob, name: outName, mime: 'text/plain', exts: ['.txt'], message: `${pdf.numPages}페이지에서 추출 완료` });
     } catch(err) {
       status.textContent = '오류: ' + err.message;
       console.error(err);
@@ -1923,6 +2420,9 @@ document.querySelectorAll('.tab').forEach(tab => {
 
   async function setFile(f){
     if (!f || (f.type !== 'application/pdf' && !f.name.toLowerCase().endsWith('.pdf'))) return;
+    clearResult('pagenum');
+    revokeManagedUrl(lastUrl);
+    lastUrl = null;
     srcFile = f;
     fileInfo.textContent = `${f.name} 선택됨`;
     btn.disabled = false;
@@ -1972,9 +2472,7 @@ document.querySelectorAll('.tab').forEach(tab => {
       printBtn.disabled = false;
       const baseName = srcFile.name.replace(/\.pdf$/i, '');
       const outName = `${baseName}_페이지번호.pdf`;
-      await saveBlob(blob, outName, 'application/pdf', ['.pdf']);
-      markResult('pagenum', blob, outName, 'application/pdf', ['.pdf']);
-      status.textContent = '완료';
+      await saveResult('pagenum', { blob, name: outName, mime: 'application/pdf', exts: ['.pdf'], message: '완료' });
     } catch(err) {
       status.textContent = '오류: ' + err.message;
       console.error(err);
@@ -1997,6 +2495,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 
   async function setFile(f){
     if (!f || (f.type !== 'application/pdf' && !f.name.toLowerCase().endsWith('.pdf'))) return;
+    clearResult('compress');
     srcFile = f;
     fileInfo.textContent = `${f.name} — ${(f.size/1024/1024).toFixed(2)} MB`;
     btn.disabled = false;
@@ -2039,13 +2538,12 @@ document.querySelectorAll('.tab').forEach(tab => {
       const blob = new Blob([outBytes], { type: 'application/pdf' });
       const baseName = srcFile.name.replace(/\.pdf$/i, '');
       const outName = `${baseName}_압축.pdf`;
-      await saveBlob(blob, outName, 'application/pdf', ['.pdf']);
-      markResult('compress', blob, outName, 'application/pdf', ['.pdf']);
       const newSizeMB = (blob.size/1024/1024).toFixed(2);
       const origSizeMB = (srcFile.size/1024/1024).toFixed(2);
-      status.textContent = blob.size >= srcFile.size
+      const message = blob.size >= srcFile.size
         ? `완료: ${origSizeMB}MB → ${newSizeMB}MB (원본보다 커졌습니다. 원본 유지를 권장합니다)`
         : `완료: ${origSizeMB}MB → ${newSizeMB}MB`;
+      await saveResult('compress', { blob, name: outName, mime: 'application/pdf', exts: ['.pdf'], message });
     } catch(err) {
       status.textContent = '오류: ' + err.message;
       console.error(err);
@@ -2072,6 +2570,9 @@ document.querySelectorAll('.tab').forEach(tab => {
   async function setFile(f){
     if (!f || (f.type !== 'application/pdf' && !f.name.toLowerCase().endsWith('.pdf'))) return;
     const generation = ++loadGeneration;
+    clearResult('extractpages');
+    revokeManagedUrl(lastUrl);
+    lastUrl = null;
     srcFile = f;
     btn.disabled = true;
     printBtn.disabled = true;
@@ -2120,9 +2621,7 @@ document.querySelectorAll('.tab').forEach(tab => {
       printBtn.disabled = false;
       const baseName = srcFile.name.replace(/\.pdf$/i, '');
       const outName = `${baseName}_추출.pdf`;
-      await saveBlob(blob, outName, 'application/pdf', ['.pdf']);
-      markResult('extractpages', blob, outName, 'application/pdf', ['.pdf']);
-      status.textContent = `${indices.length}페이지 추출 완료`;
+      await saveResult('extractpages', { blob, name: outName, mime: 'application/pdf', exts: ['.pdf'], message: `${indices.length}페이지 추출 완료` });
     } catch(err) {
       status.textContent = '오류: ' + err.message;
       console.error(err);
